@@ -3,8 +3,8 @@ import os
 
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_groq import ChatGroq  
-from groq import BadRequestError
+from langchain_groq import ChatGroq
+from groq import BadRequestError, NotFoundError
 from langchain.chains import RetrievalQA
 from langchain_core.retrievers import BaseRetriever
 from langchain_core.prompts import ChatPromptTemplate
@@ -22,11 +22,37 @@ def load_vectorstore(vectorstore_dir: str = "vectorstore/faiss_index") -> BaseRe
     return retriever
 
 
+DEFAULT_GROQ_MODELS = [
+    "llama-3.1-70b-versatile",
+    "gemma2-9b-it",
+    "mixtral-8x7b-32768",
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+    "meta-llama/llama-prompt-guard-2-22m"
+]
+
+
+def get_groq_model_candidates() -> list[str]:
+    """Return the ordered list of Groq models to try for this app."""
+    env_value = os.getenv("GROQ_MODEL")
+    if env_value:
+        return [env_value.strip()] + [
+            model.strip() for model in os.getenv("GROQ_FALLBACK_MODELS", "").split(",")
+            if model.strip()
+        ]
+
+    configured_fallbacks = os.getenv("GROQ_FALLBACK_MODELS")
+    if configured_fallbacks:
+        return [m.strip() for m in configured_fallbacks.split(",") if m.strip()]
+
+    return DEFAULT_GROQ_MODELS
+
+
 def build_qa_chain(retriever: BaseRetriever, model_name: str | None = None) -> RetrievalQA:
     """Create a QA chain using Groq LLM with Astro Bot's fun tone and retriever."""
 
     if model_name is None:
-        model_name = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
+        model_name = os.getenv("GROQ_MODEL") or DEFAULT_GROQ_MODELS[0]
 
     llm = ChatGroq(
         model=model_name,
@@ -64,34 +90,28 @@ def answer_query(query: str, qa_chain: RetrievalQA):
     """Answer a question using the QA chain."""
     try:
         result = qa_chain.invoke({"query": query})
-    except BadRequestError as e:
+    except (BadRequestError, NotFoundError) as e:
         msg = str(e)
-        if "decommissioned" in msg or "model_decommissioned" in msg:
-            fallbacks_env = os.getenv("GROQ_FALLBACK_MODELS")
-            if fallbacks_env:
-                fallbacks = [m.strip() for m in fallbacks_env.split(",") if m.strip()]
-                last_err = e
-                for fb in fallbacks:
-                    try:
-                        qa_chain = build_qa_chain(retriever, model_name=fb)
-                        result = qa_chain.invoke({"query": query})
-                        print("\n✅ Succeeded with fallback model:", fb)
-                        break
-                    except BadRequestError as sub_e:
-                        last_err = sub_e
-                        print(f"Fallback model {fb} failed: {sub_e}")
-                else:
-                    raise RuntimeError(
-                        "All configured GROQ_FALLBACK_MODELS failed after the primary model was decommissioned. "
-                        "Please set a valid `GROQ_MODEL` or update `GROQ_FALLBACK_MODELS`. "
-                        f"Last error: {last_err}"
-                    ) from last_err
+        if "decommissioned" in msg or "model_decommissioned" in msg or "model_not_found" in msg or "does not exist" in msg:
+            fallbacks = get_groq_model_candidates()
+            last_err = e
+            for fb in fallbacks:
+                if fb == (os.getenv("GROQ_MODEL") or DEFAULT_GROQ_MODELS[0]):
+                    continue
+                try:
+                    qa_chain = build_qa_chain(retriever, model_name=fb)
+                    result = qa_chain.invoke({"query": query})
+                    print("\n✅ Succeeded with fallback model:", fb)
+                    break
+                except (BadRequestError, NotFoundError) as sub_e:
+                    last_err = sub_e
+                    print(f"Fallback model {fb} failed: {sub_e}")
             else:
                 raise RuntimeError(
-                    "Groq API rejected the model. The model you requested appears to be decommissioned. "
-                    "Set the environment variable `GROQ_MODEL` to a supported model name (see https://console.groq.com/docs/deprecations). "
-                    f"Original error: {msg}"
-                ) from e
+                    "All configured Groq models are unavailable or restricted for this account. "
+                    "Set `GROQ_MODEL` to a currently available model, or update `GROQ_FALLBACK_MODELS`. "
+                    f"Last error: {last_err}"
+                ) from last_err
         else:
             raise
 

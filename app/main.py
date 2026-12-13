@@ -20,7 +20,10 @@ chat_history = []
 
 @app.on_event("startup")
 def init():
-    init_chain()
+    try:
+        init_chain()
+    except Exception as exc:
+        print(f"Warning: Groq model initialization failed at startup: {exc}")
 
 @app.get("/", response_class=HTMLResponse)
 def chat_ui(request: Request):
