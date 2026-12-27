@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is a black hole and why is the event horizon important?",
+    "ground_truth_answer": "A black hole is a region of spacetime where gravity is so strong that nothing, not even light, can escape. The event horizon is the boundary beyond which escape is no longer possible.",
+    "relevant_chunk_keywords": ["black hole", "event horizon", "gravity"]
+  },
+  {
+    "question": "What is the Big Bang theory?",
+    "ground_truth_answer": "The Big Bang theory says the universe began in an extremely hot, dense state and has been expanding ever since.",
+    "relevant_chunk_keywords": ["big bang", "universe", "expansion"]
+  },
+  {
+    "question": "What is the Milky Way galaxy?",
+    "ground_truth_answer": "The Milky Way is the spiral galaxy that contains our Solar System.",
+    "relevant_chunk_keywords": ["milky way", "galaxy", "spiral"]
+  },
+  {
+    "question": "What is the Solar System?",
+    "ground_truth_answer": "The Solar System is the Sun and all objects bound to it by gravity, including planets, moons, asteroids, and comets.",
+    "relevant_chunk_keywords": ["solar system", "sun", "planets"]
+  },
+  {
+    "question": "What is dark matter?",
+    "ground_truth_answer": "Dark matter is a form of matter that does not emit light but reveals itself through gravity and its effects on galaxies and large-scale structure.",
+    "relevant_chunk_keywords": ["dark matter", "gravity", "galaxy"]
+  },
+  {
+    "question": "What is the cosmic microwave background?",
+    "ground_truth_answer": "The cosmic microwave background is the faint leftover radiation from the early universe, often treated as evidence for the Big Bang.",
+    "relevant_chunk_keywords": ["cosmic microwave background", "radiation", "big bang"]
+  },
+  {
+    "question": "What is a telescope used for in astronomy?",
+    "ground_truth_answer": "A telescope is used to collect and focus light so astronomers can observe distant celestial objects in more detail.",
+    "relevant_chunk_keywords": ["telescope", "light", "astronomy"]
+  },
+  {
+    "question": "What does the Fermi paradox ask?",
+    "ground_truth_answer": "The Fermi paradox asks why, given the vast number of stars and planets, we have not yet found convincing evidence of extraterrestrial civilizations.",
+    "relevant_chunk_keywords": ["fermi paradox", "extraterrestrial", "civilizations"]
+  },
+  {
+    "question": "What is the Drake equation?",
+    "ground_truth_answer": "The Drake equation is a framework for estimating how many communicative civilizations might exist in the Milky Way.",
+    "relevant_chunk_keywords": ["drake equation", "civilizations", "milky way"]
+  },
+  {
+    "question": "What are wormholes in theoretical physics?",
+    "ground_truth_answer": "Wormholes are hypothetical spacetime structures that could connect distant points in the universe, though they have not been observed.",
+    "relevant_chunk_keywords": ["wormholes", "spacetime", "theoretical"]
+  }
+]
