@@ -8,7 +8,6 @@ load_dotenv()
 from langchain.chains.retrieval import create_retrieval_chain
 from langchain.chains.combine_documents.stuff import create_stuff_documents_chain
 from langchain.chains.history_aware_retriever import create_history_aware_retriever
-from langchain.memory import ConversationBufferMemory
 from langchain_core.prompts import (
     ChatPromptTemplate,
     SystemMessagePromptTemplate,
@@ -23,13 +22,10 @@ from groq import BadRequestError, NotFoundError
 
 logging.basicConfig(level=logging.INFO)
 
+# Groq retires models often: https://console.groq.com/docs/deprecations
 DEFAULT_GROQ_MODELS = [
-    "llama-3.1-70b-versatile",
-    "gemma2-9b-it",
-    "mixtral-8x7b-32768",
-    "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
-    "meta-llama/llama-prompt-guard-2-22m",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
 ]
 
 # Globals
@@ -107,8 +103,6 @@ def init_chain(model_name: str | None = None):
                 temperature=0.3
             )
 
-            memory = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
-
             history_prompt = ChatPromptTemplate.from_messages([
                 SystemMessagePromptTemplate.from_template(
                     "Given the following conversation and a follow-up question, rephrase the follow-up to be a standalone question."
@@ -116,8 +110,6 @@ def init_chain(model_name: str | None = None):
                 MessagesPlaceholder(variable_name="chat_history"),
                 HumanMessagePromptTemplate.from_template("{input}")
             ])
-
-            question_generator = history_prompt | llm
 
             qa_prompt = ChatPromptTemplate.from_messages([
                 SystemMessagePromptTemplate.from_template(
@@ -183,14 +175,6 @@ def ask_with_history(message: str, history: list[tuple[str, str]]) -> str:
     small_talk = is_small_talk(message)
     if small_talk:
         return small_talk
-
-    logging.info(f"🔍 Querying vector DB for: {message}")
-    docs = retriever.invoke(message)
-    combined_context = "".join(d.page_content for d in docs).strip()
-
-    if not docs or len(combined_context) < 20:
-        logging.warning("No relevant context found.")
-        return "Hmm, I couldn't find anything relevant. Try rephrasing your question."
 
     formatted_history = []
     for human, ai in history:

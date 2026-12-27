@@ -18,7 +18,7 @@ A quirky, space-themed chatbot that makes astrophysics accessible through AI-pow
 
 - **RAG-based QA**: Retrieves relevant astrophysics data before generating responses  
 - **Wikipedia Integration**: Fetches, cleans, and indexes astrophysics content automatically  
-- **Grok AI Powered**: Uses Grok AI's API for natural, conversational responses  
+- **Groq Powered**: Uses open models on Groq's API for natural, conversational responses  
 - **Semantic Chunking**: Smart document processing for better retrieval accuracy  
 - **Memory Support**: Maintains context across conversation turns  
 - **Quirky Personality**: Space-themed responses with character and humor  
@@ -26,7 +26,7 @@ A quirky, space-themed chatbot that makes astrophysics accessible through AI-pow
 - **Jinja2 Frontend**: Custom HTML/CSS/JS interface for full UI control  
 - **Dockerized**: Production-ready Dockerfile & Compose support  
 - **Automated Data Pipeline**: `pipeline.py` supports full ingestion → embedding → vectorization  
-- **CI Integration**: GitHub Actions test every commit to keep the code reliable  
+- **CI Integration**: GitHub Actions runs Pytest on every push and pull request to `main`  
 - **Pytest Test Suite**: Includes pipeline test with NLTK, FAISS, LangChain integration  
 - **Logs + Configurable .env**: Monitored logs and environment-based configuration  
 
@@ -38,8 +38,8 @@ A quirky, space-themed chatbot that makes astrophysics accessible through AI-pow
 |--------------|---------------------------------------------|
 | **Backend**  | FastAPI                                     |
 | **Frontend** | HTML, CSS, JS via Jinja2                    |
-| **LLM**      | Grok AI API                                 |
-| **Embedder** | `all-MiniLM-L6-v2` via SentenceTransformers |
+| **LLM**      | `openai/gpt-oss-20b` on Groq, with fallback |
+| **Embedder** | `paraphrase-albert-small-v2` via SentenceTransformers |
 | **Vector DB**| FAISS                                       |
 | **Pipeline** | Custom `pipeline.py` w/ chunking, embedding |
 | **CI/CD**    | GitHub Actions                              |
@@ -51,7 +51,7 @@ A quirky, space-themed chatbot that makes astrophysics accessible through AI-pow
 ## Requirements
 
 - Python 3.10+  
-- Grok AI API key  
+- Groq API key (free at console.groq.com)  
 - NLTK `punkt` tokenizer (auto-managed)  
 - At least 4GB RAM recommended  
 
@@ -63,8 +63,8 @@ A quirky, space-themed chatbot that makes astrophysics accessible through AI-pow
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/astrobot.git
-   cd astrobot
+   git clone https://github.com/Bichu0077/Astrobot.git
+   cd Astrobot
    ```
 
 2. **Create virtual environment**
@@ -80,7 +80,7 @@ A quirky, space-themed chatbot that makes astrophysics accessible through AI-pow
 
 4. **Set API key**
    ```bash
-   export GROK_API_KEY="your_api_key_here"
+   export GROQ_API_KEY="your_api_key_here"
    ```
 
 5. **Run the application**
@@ -99,12 +99,12 @@ A quirky, space-themed chatbot that makes astrophysics accessible through AI-pow
 1. **Build and run**
    ```bash
    docker build -t astrobot .
-   docker run -e GROK_API_KEY=your_api_key_here -p 8000:8000 astrobot
+   docker run -e GROQ_API_KEY=your_api_key_here -p 8000:8000 astrobot
    ```
 
 2. **Using Docker Compose**
    ```bash
-   # Create .env file with GROK_API_KEY=your_key
+   # Create .env file with GROQ_API_KEY=your_key
    docker-compose up -d
    ```
 
@@ -116,6 +116,14 @@ A quirky, space-themed chatbot that makes astrophysics accessible through AI-pow
 
    ```
    
+
+### Checking retrieval
+
+```bash
+python -m scripts.evaluate_retrieval
+```
+
+This asks 30 labelled questions and reports how often the right article is found.
 
 ## Usage
 

@@ -1,0 +1,188 @@
+[
+  {
+    "question": "How many detectable civilisations might exist in our galaxy, and which equation estimates it?",
+    "articles": [
+      "Drake_Equation"
+    ]
+  },
+  {
+    "question": "If alien life is likely, why have we not seen any evidence of it?",
+    "articles": [
+      "Fermi_Paradox"
+    ]
+  },
+  {
+    "question": "How do scientists listen for radio signals from intelligent life?",
+    "articles": [
+      "Seti"
+    ]
+  },
+  {
+    "question": "Why do black holes slowly evaporate?",
+    "articles": [
+      "Hawking_Radiation"
+    ]
+  },
+  {
+    "question": "Why does Earth have seasons?",
+    "articles": [
+      "Axial_tilt"
+    ]
+  },
+  {
+    "question": "What lies between the orbits of Mars and Jupiter?",
+    "articles": [
+      "Asteroid_belt"
+    ]
+  },
+  {
+    "question": "Which icy region beyond Neptune contains Pluto?",
+    "articles": [
+      "Kuiper_belt"
+    ]
+  },
+  {
+    "question": "What makes the ocean rise and fall twice a day?",
+    "articles": [
+      "Tide"
+    ]
+  },
+  {
+    "question": "What happens when the Moon passes between Earth and the Sun?",
+    "articles": [
+      "Eclipse"
+    ]
+  },
+  {
+    "question": "What is the boundary around a black hole from which nothing can escape?",
+    "articles": [
+      "Event_horizon",
+      "Black_hole"
+    ]
+  },
+  {
+    "question": "What evidence suggests that most matter in galaxies is invisible?",
+    "articles": [
+      "Dark_matter"
+    ]
+  },
+  {
+    "question": "Which rotating neutron stars appear to blink at regular intervals?",
+    "articles": [
+      "Pulsar"
+    ]
+  },
+  {
+    "question": "What are the extremely bright centres of distant galaxies powered by?",
+    "articles": [
+      "Quasar"
+    ]
+  },
+  {
+    "question": "Could a tunnel through spacetime connect two distant places?",
+    "articles": [
+      "Wormholes"
+    ]
+  },
+  {
+    "question": "How did the universe begin and expand from a hot dense state?",
+    "articles": [
+      "Big_Bang",
+      "Big_Bang_Theory",
+      "Universe"
+    ]
+  },
+  {
+    "question": "What is the leftover radiation from the early universe?",
+    "articles": [
+      "Cosmic_microwave_background",
+      "Cosmic_Microwave_Background"
+    ]
+  },
+  {
+    "question": "How do refracting and reflecting telescopes differ?",
+    "articles": [
+      "Telescope"
+    ]
+  },
+  {
+    "question": "What kinds of light have wavelengths longer than visible light?",
+    "articles": [
+      "Electromagnetic_spectrum"
+    ]
+  },
+  {
+    "question": "What shape is our home galaxy, and where is the Sun in it?",
+    "articles": [
+      "Milky_Way_Galaxy"
+    ]
+  },
+  {
+    "question": "What is a hypothetical structure that captures all of a star's energy?",
+    "articles": [
+      "Dyson_sphere"
+    ]
+  },
+  {
+    "question": "How are civilisations ranked by the energy they use?",
+    "articles": [
+      "Kardashev_scale"
+    ]
+  },
+  {
+    "question": "What could stop life from becoming a space-faring civilisation?",
+    "articles": [
+      "Great_Filter"
+    ]
+  },
+  {
+    "question": "How could collisions between satellites create a chain reaction of debris?",
+    "articles": [
+      "Kessler_Syndrome"
+    ]
+  },
+  {
+    "question": "Which NASA spacecraft will study an icy moon of Jupiter?",
+    "articles": [
+      "Europa_Clipper"
+    ]
+  },
+  {
+    "question": "Which observatory sees in infrared and has a segmented gold mirror?",
+    "articles": [
+      "James_Webb_Space_Telescope"
+    ]
+  },
+  {
+    "question": "Which probes launched in 1977 have reached interstellar space?",
+    "articles": [
+      "Voyager_program"
+    ]
+  },
+  {
+    "question": "How does gravity bend the light of distant objects?",
+    "articles": [
+      "Gravitational_Lensing"
+    ]
+  },
+  {
+    "question": "What is left behind when a star like the Sun dies?",
+    "articles": [
+      "White_Dwarfs",
+      "Stellar_evolution"
+    ]
+  },
+  {
+    "question": "What do the letters O, B, A, F, G, K and M mean for stars?",
+    "articles": [
+      "Stellar_classification"
+    ]
+  },
+  {
+    "question": "How can several radio dishes work together as one large telescope?",
+    "articles": [
+      "Interferometry",
+      "Radio_Astronomy"
+    ]
+  }
+]

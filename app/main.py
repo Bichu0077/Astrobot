@@ -1,5 +1,8 @@
 # app/main.py
-from fastapi import FastAPI, Request
+from collections import OrderedDict
+from uuid import uuid4
+
+from fastapi import FastAPI, Request, Response
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -16,7 +19,19 @@ templates = Jinja2Templates(directory="templates")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
-chat_history = []
+# Conversations are kept in memory, one per browser session, and are lost on
+# restart. Move them to Redis to run more than one server process.
+MAX_SESSIONS = 1000
+MAX_TURNS = 6
+sessions: OrderedDict[str, list[tuple[str, str]]] = OrderedDict()
+
+
+def get_history(session_id: str) -> list[tuple[str, str]]:
+    history = sessions.setdefault(session_id, [])
+    sessions.move_to_end(session_id)
+    while len(sessions) > MAX_SESSIONS:
+        sessions.popitem(last=False)
+    return history
 
 @app.on_event("startup")
 def init():
@@ -33,11 +48,17 @@ class ChatRequest(BaseModel):
     message: str
 
 @app.post("/chat")
-def chat(req: ChatRequest):
-    global chat_history
-    response = ask_with_history(req.message, chat_history)
-    chat_history.append((req.message, response))
-    return { "response": response }
+def chat(req: ChatRequest, request: Request, response: Response):
+    session_id = request.cookies.get("session_id")
+    if not session_id:
+        session_id = uuid4().hex
+        response.set_cookie("session_id", session_id, httponly=True, samesite="lax")
+
+    history = get_history(session_id)
+    answer = ask_with_history(req.message, history)
+    history.append((req.message, answer))
+    del history[:-MAX_TURNS]
+    return {"response": answer}
 
 if __name__ == "__main__":
     import os

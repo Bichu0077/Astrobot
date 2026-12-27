@@ -1,6 +1,7 @@
 # scripts/pipeline.py (MLOps-Integrated)
 
 from pathlib import Path
+import faiss
 from tqdm import tqdm
 from typing import List, Dict
 import sys
@@ -10,7 +11,7 @@ from scripts.wiki_fetcher import WikiFetcher
 from scripts.cleaner import clean_text
 from scripts.saver import save_article
 from scripts.chunker import chunk_and_save
-from scripts.embedder import build_vectorstore_from_chunks
+from scripts.embedder import build_vectorstore_from_chunks, load_all_documents
 from scripts.query_engine import load_vectorstore, build_qa_chain, answer_query
 
 
@@ -101,12 +102,14 @@ def run_pipeline(
         except Exception as e:
             logging.exception(f"[ERROR] Failed processing topic: {topic_name} | {str(e)}")
 
-    # Embed only if FAISS index does not exist
+    # Rebuild the index if it is missing or does not match the chunks on disk
     index_file = Path(vectorstore_dir) / "index.faiss"
-    if index_file.exists():
-        print("[SKIP] Vector store already exists. Skipping embedding.")
+    expected = len(load_all_documents(chunk_out_dir))
+    indexed = faiss.read_index(str(index_file)).ntotal if index_file.exists() else 0
+    if indexed == expected:
+        print(f"[SKIP] Vector store is up to date ({indexed} vectors).")
     else:
-        print("[INFO] All topics processed. Starting embedding...")
+        print(f"[INFO] Index has {indexed} vectors but there are {expected} chunks. Rebuilding...")
         build_vectorstore_from_chunks(
             chunks_dir=chunk_out_dir,
             vectorstore_dir=vectorstore_dir

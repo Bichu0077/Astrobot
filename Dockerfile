@@ -46,6 +46,4 @@ COPY . .
 
 EXPOSE 8000
 
-ENV GROK_API_KEY="your_placeholder_key"
-
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
