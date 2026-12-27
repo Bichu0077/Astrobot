@@ -22,13 +22,10 @@ def load_vectorstore(vectorstore_dir: str = "vectorstore/faiss_index") -> BaseRe
     return retriever
 
 
+# Groq retires models often: https://console.groq.com/docs/deprecations
 DEFAULT_GROQ_MODELS = [
-    "llama-3.1-70b-versatile",
-    "gemma2-9b-it",
-    "mixtral-8x7b-32768",
-    "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
-    "meta-llama/llama-prompt-guard-2-22m"
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
 ]
 
 

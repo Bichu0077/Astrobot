@@ -1,0 +1,106 @@
+{
+  "vectors": 14600,
+  "questions": 30,
+  "hit_rate@1": 0.6,
+  "hit_rate@4": 0.733,
+  "mrr": 0.644,
+  "misses": [
+    {
+      "question": "How many detectable civilisations might exist in our galaxy, and which equation estimates it?",
+      "expected": [
+        "Drake_Equation"
+      ],
+      "retrieved": [
+        "Fermi_Paradox",
+        "Kardashev_scale",
+        "Large-scale_structure_of_the_cosmos",
+        "Fermi_Paradox"
+      ]
+    },
+    {
+      "question": "How do scientists listen for radio signals from intelligent life?",
+      "expected": [
+        "Seti"
+      ],
+      "retrieved": [
+        "Fermi_Paradox",
+        "Fermi_Paradox",
+        "Fermi_Paradox",
+        "Fermi_Paradox"
+      ]
+    },
+    {
+      "question": "Why do black holes slowly evaporate?",
+      "expected": [
+        "Hawking_Radiation"
+      ],
+      "retrieved": [
+        "Black_hole",
+        "Black_hole",
+        "Black_hole",
+        "Black_hole"
+      ]
+    },
+    {
+      "question": "What happens when the Moon passes between Earth and the Sun?",
+      "expected": [
+        "Eclipse"
+      ],
+      "retrieved": [
+        "Tide",
+        "Tide",
+        "Asteroid",
+        "Meteor_Showers"
+      ]
+    },
+    {
+      "question": "What evidence suggests that most matter in galaxies is invisible?",
+      "expected": [
+        "Dark_matter"
+      ],
+      "retrieved": [
+        "Galaxy",
+        "Galaxy",
+        "Galaxy",
+        "Universe"
+      ]
+    },
+    {
+      "question": "What are the extremely bright centres of distant galaxies powered by?",
+      "expected": [
+        "Quasar"
+      ],
+      "retrieved": [
+        "Galaxy",
+        "Galaxy",
+        "Milky_Way_Galaxy",
+        "Milky_Way_Galaxy"
+      ]
+    },
+    {
+      "question": "What could stop life from becoming a space-faring civilisation?",
+      "expected": [
+        "Great_Filter"
+      ],
+      "retrieved": [
+        "Kardashev_scale",
+        "Fermi_Paradox",
+        "Space_Tourism",
+        "Fermi_Paradox"
+      ]
+    },
+    {
+      "question": "How can several radio dishes work together as one large telescope?",
+      "expected": [
+        "Interferometry",
+        "Radio_Astronomy"
+      ],
+      "retrieved": [
+        "Telescope",
+        "Telescope",
+        "Telescope",
+        "Telescope"
+      ]
+    }
+  ]
+}
